@@ -1,0 +1,27 @@
+/* 雙聯圖原始比例 3:1，每欄呈現一半，不修改圖片檔 */
+.origins .row div { width: 48%; }
+.legend-scene {
+  width: min(85%, 54.825svh, 33.15vw);
+  aspect-ratio: 3 / 2;
+  margin: 0 auto 2svh;
+  overflow: hidden;
+}
+.legend-scene img {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: auto;
+}
+.palace-scene img { transform: translateX(-50%); }
+
+/* 兩欄頂端對齊，段落依內容自然增高 */
+.origins .row { align-items: flex-start; }
+#origins article p,
+.origins .row p {
+  width: 41vw;
+  margin-inline: auto;
+  text-align: left;
+  font-size: var(--size-body);
+  line-height: 1.8;
+  letter-spacing: .02em;
+}

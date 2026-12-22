@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>婆庇平安｜首頁</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/index.css">
+<script defer src="js/common.js"></script>
+<script defer src="js/index.js"></script>
+</head>
+<body class="home">
+<header class="site-header"></header>
+<main>
+<section class="hero" id="top">
+  <!-- 兩屏底色與紙紋由 main 共用，花窗、人物和文案分層 -->
+  <div class="hero-copy">
+    <h1>十二<br>婆姐</h1>
+    <p>臺灣民俗信仰與藝陣文化</p>
+  </div>
+  <svg class="hero-window" viewBox="0 0 420 405" aria-hidden="true">
+    <defs>
+      <linearGradient id="window-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ec512c"/>
+        <stop offset=".22" stop-color="#f58354"/>
+        <stop offset=".54" stop-color="#f4cda1"/>
+        <stop offset=".82" stop-color="#e8dbaf"/>
+        <stop offset="1" stop-color="#e5dcb8"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#window-fill)" d="M93 96 C116 -32 311 -32 333 96
+      C445 112 454 286 328 313 C306 436 108 436 86 313
+      C-34 284 -24 117 93 96Z"/>
+  </svg>
+  <!-- 人物圖層：陳大娘透明插畫，可替換 src -->
+  <img class="hero-figure" src="img/index/character_01.png" alt="手持黑傘的陳大娘">
+  <a class="scroll-indicator" href="#about" aria-label="向下捲動至認識婆姐"></a>
+</section>
+
+<!-- 第二屏文案只需修改 about.html -->
+<section id="about" aria-label="認識婆姐">
+  <iframe src="about.html" title="認識婆姐"></iframe>
+</section>
+</main>
+</body>
+</html>

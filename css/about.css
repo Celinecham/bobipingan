@@ -1,0 +1,46 @@
+/* 認識婆姐插畫位置 */
+.about-faces {
+  display: block;
+  width: auto;
+  height: 50vw;
+  max-width: 100%;
+  object-fit: contain;
+  margin: auto;
+}
+
+/* 嵌入首頁時只顯示內容，背景與導覽由首頁提供 */
+body.intro.embedded,
+body.intro.embedded main {
+  background: transparent;
+}
+.embedded .site-header,
+.embedded main::before {
+  display: none;
+}
+.embedded main {
+  min-height: 0;
+}
+.embedded section {
+  min-height: calc(100vh - 12vw);
+}
+
+/* 三項信仰功能為靜態資訊標籤 */
+.about-tags {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1vw;
+  margin: 0 0 1.25vw;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  font-size: 1.95vw;
+  letter-spacing: var(--tracking-title);
+  line-height: var(--leading-section);
+}
+.about-tags li {
+  display: grid;
+  place-items: center;
+  padding-block: .25vw;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}

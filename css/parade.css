@@ -1,0 +1,19 @@
+/* 三個藝陣頁的標題以 main 為定位基準，隨頁面捲動 */
+:root {
+  --parade-top: calc(var(--header-height) + 1svh);
+  --parade-size: 3.3vw;
+}
+main > h1.parade-title {
+  position: absolute;
+  top: var(--parade-top);
+  left: var(--header-inset);
+  z-index: 1;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--parade-size);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+}
+@media (max-width: 640px) {
+  :root { --parade-top: max(44px, 9vw); --parade-size: 7vw; }
+}

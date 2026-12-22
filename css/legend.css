@@ -1,0 +1,74 @@
+/* 婆姐傳說 專屬樣式 */
+html { scroll-behavior: smooth; }
+/* 兩段共用 main 的紙紋與漸層，暖米色延伸至第二段 */
+body.legend main {
+  padding: 0;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 99% 66.47% at 30% 47%, #fff2de99, transparent 66%),
+    linear-gradient(180deg, #cde8d4, #f5ecd3 28%, #fff1de 50%, #f5ecd3);
+}
+.legend section {
+  min-height: 100svh;
+  padding: 8vw var(--gap) 4vw;
+}
+.legend-story { flex-direction: row-reverse; }
+.legend-story .next { border: 0; }
+/* 保留原圖朝向與完整身形 */
+.legend-figure {
+  display: block;
+  width: 100%;
+  height: min(80svh, 45vw);
+  object-fit: contain;
+}
+
+/* 圓窗直徑取人物高度的八成，沿用首頁花窗色標及全站紙紋 */
+.legend aside {
+  position: relative;
+  isolation: isolate;
+}
+.legend aside::before,
+.legend aside::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.legend aside::before {
+  background: linear-gradient(to bottom, #ec512c, #f58354 22%, #f4cda1 54%, #e8dbaf 82%, #e5dcb8);
+}
+.legend aside::after {
+  background: url("../img/index/bkg_texture.png") center / cover no-repeat;
+  opacity: var(--paper-opacity);
+}
+
+/* 兩則傳說並列，圖文從同一基線開始 */
+#origins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  align-items: start;
+  gap: 3svh 2vw;
+  text-align: center;
+}
+.origins-heading { grid-column: 1 / -1; }
+#origins-title { font-size: min(4vw, 7svh); margin-bottom: .4vw; }
+#origins article { width: 100%; }
+#origins h3 { margin-bottom: 1svh; font-size: 2.3vw; }
+#origins p { margin: 0; }
+#origins.is-visible > * { animation: reveal-origin .7s ease-out both; }
+#origins.is-visible article { animation-delay: .1s; }
+@keyframes reveal-origin {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #origins.is-visible > * { animation: none; }
+}

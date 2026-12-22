@@ -1,0 +1,93 @@
+/* 兩屏共用一層紙紋，第一屏的暖米黃向下延續 */
+html { scroll-behavior: smooth; }
+body.roles main {
+  padding: 0;
+  background:
+    radial-gradient(ellipse 99% 66.47% at 30% 47%, #fff2de99, transparent 66%),
+    linear-gradient(180deg, #cde8d4, #f5ecd3 28%, #fff1de 50%, #f5ecd3);
+}
+.roles section {
+  min-height: 100svh;
+  padding: calc(var(--header-height) + 1svh) var(--gap) 3svh;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2svh;
+}
+#members-title {
+  font-size: min(4.6vw, 8svh);
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0;
+}
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+  margin: auto 1vw;
+  text-align: center;
+}
+.role-grid article { width: 100%; }
+.role-grid h2, .role-grid h3 {
+  font-size: clamp(18px, 2.1vw, 44px);
+  margin: 1.5svh 0 .55svh;
+}
+.role-grid p, .member-note {
+  font-size: clamp(14px, 1.25vw, 26px);
+  line-height: 1.8;
+  letter-spacing: .04em;
+  margin: 0 auto;
+  max-width: 20em;
+  text-wrap: balance;
+  line-break: strict;
+}
+
+/* 使用同一像素比例縮放三張原圖，依透明底邊的留白對齊腳底 */
+.arch {
+  --scale-unit: min(.016vw, .030svh);
+  height: calc(1850 * var(--scale-unit));
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  border-radius: 50% 50% 0 0 / 14vw 14vw 0 0;
+  background: linear-gradient(#ed9a814f, transparent 96%);
+}
+.role-grid article:nth-child(2) .arch {
+  background: linear-gradient(#8cbeaa66, transparent 96%);
+}
+.arch img {
+  display: block;
+  width: auto;
+  height: calc(1774 * var(--scale-unit));
+  transform: translateY(calc(20 * var(--scale-unit)));
+}
+.arch img[height="1536"] {
+  height: calc(1536 * var(--scale-unit));
+  transform: translateY(calc(32 * var(--scale-unit)));
+}
+.arch img[height="1278"] {
+  height: calc(1278 * var(--scale-unit));
+  transform: translateY(calc(13 * var(--scale-unit)));
+}
+.prop {
+  width: min(18vw, 32svh);
+  margin: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eac0a585;
+}
+.role-grid article:nth-child(2) .prop { background: #a5c9b68a; }
+.role-grid article:nth-child(3) .prop { background: #e3cf9685; }
+.prop img { width: 76%; height: 76%; object-fit: contain; }
+.member-note { max-width: none; text-align: center; }
+@media (max-width: 700px) {
+  .roles section { justify-content: center; gap: 6svh; }
+  .role-grid { margin: 0 1vw; }
+  #members-title { font-size: 6vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.roles #performers { padding-top: calc(var(--parade-top) + var(--parade-size) * 1.14 + 2svh); }

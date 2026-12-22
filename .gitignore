@@ -1,0 +1,72 @@
+# API Keys 與環境變數
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+*.pem
+*.key
+
+# Mac 系統檔案
+.DS_Store
+
+# 本機編輯器設定
+.vscode/
+.codex/
+.agents/
+
+# 私人檔案
+private/
+personal/
+
+# 套件及暫存檔案
+node_modules/
+*.log
+
+# 本機開發工具、備份與系統檔
+.idea/
+.history/
+*.code-workspace
+*.swp
+*.swo
+*~
+*.bak
+*.backup
+__pycache__/
+*.py[cod]
+._*
+Thumbs.db
+*.local
+.npmrc
+.netrc
+.aws/
+.ssh/
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.env
+*.tfstate*
+secrets/
+*.secrets.json
+credentials*.json
+service-account*.json
+*.sqlite*
+*.db
+*.sql
+*.zip
+*.tar.gz
+
+# 開發工具與設計參考，網站不載入
+/skills-lock.json
+/references/
+
+# 未使用的字型、舊插圖及測試紙紋；保留部署用字型與 OFL 授權
+/assest/fonts/PingFang*.ttf
+/img/hills.svg
+/img/paper.svg
+/img/art-paper.svg
+/img/portrait.svg
+/img/index/bkg_texture02.jpeg
+/img/index/bkg_texture03.jpg.avif
+/img/costume/01-mask.png

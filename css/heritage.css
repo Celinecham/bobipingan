@@ -1,0 +1,128 @@
+/* 兩屏共用同一層紙紋，米黃色從第一屏延續至結語 */
+html { scroll-behavior: smooth; }
+body.culture main {
+  padding: 0;
+  background:
+    radial-gradient(ellipse 99% 66.47% at 30% 47%, #fff2de99, transparent 66%),
+    linear-gradient(180deg, #cde8d4, #f5ecd3 28%, #fff1de 50%, #f5ecd3);
+}
+.culture section {
+  min-height: 100svh;
+  padding: var(--parade-top) var(--gap) 4svh;
+}
+.culture article { width: auto; }
+.culture p {
+  line-height: 1.85;
+  letter-spacing: .04em;
+  line-break: strict;
+  margin: 0;
+}
+.participation {
+  display: grid;
+  grid-template-columns: 45% 55%;
+}
+.participation article {
+  padding: calc(var(--parade-size) * 1.5) 1.8vw 0 0;
+}
+.participation h2 {
+  font-size: clamp(24px, 2.5vw, 64px);
+  margin-bottom: 1em;
+}
+.participation p { font-size: clamp(16px, 1.35vw, 34px); }
+.participation p + p { margin-top: 1em; }
+
+/* 圓形相疊處透出底色，人物保持原圖比例 */
+.performers {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  width: min(100%, 87svh);
+  aspect-ratio: 1.12;
+  justify-self: center;
+}
+.performers::before, .performers::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 61%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.performers::before {
+  top: 10%;
+  left: 0;
+  background: linear-gradient(#94c8accc, #c4ddbc88);
+}
+.performers::after {
+  bottom: 8%;
+  right: 0;
+  background: linear-gradient(#f38162c9, #f7c79880);
+}
+.performers img {
+  position: absolute;
+  width: auto;
+  height: 90%;
+  left: 8%;
+  top: 0;
+}
+.performers img + img { left: 49%; top: 10%; }
+
+/* 三欄共用插畫基線與文字層級 */
+#meaning {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4svh;
+  padding-bottom: 6svh;
+}
+#meaning-title { font-size: var(--parade-size); margin: 0; }
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+  margin: auto 0;
+}
+.theme-art {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: min(32svh, 19vw);
+  margin: 0 auto 2svh;
+}
+.theme-art img { height: 100%; width: auto; }
+.craft { aspect-ratio: 1.15; }
+.craft img { position: absolute; height: 85%; left: 0; top: 0; }
+.craft img + img { height: 58%; left: auto; right: 0; top: 47%; }
+.generations img + img { height: 65%; margin-left: -5%; }
+.themes h3 { text-align: center; margin-bottom: .75em; }
+.themes p {
+  font-size: clamp(15px, 1.15vw, 28px);
+  padding-left: 5.2em;
+  text-indent: -5.2em;
+  margin: .3em auto;
+  max-width: 21em;
+}
+.culture .closing {
+  font-size: clamp(17px, 1.58vw, 40px);
+  font-weight: var(--weight-section);
+  text-align: center;
+  text-wrap: balance;
+}
+.culture .scroll-indicator:is(:hover,:active)::after { background: var(--header-active); }
+@media (max-width: 850px) {
+  .culture .participation {
+    grid-template-columns: 100%;
+    padding-top: calc(var(--parade-top) + var(--parade-size) * 2);
+    gap: 4svh;
+  }
+  .participation article { padding: 0; }
+  .performers { width: min(80vw, 53svh); }
+  .themes { grid-template-columns: 100%; gap: 5svh; }
+  .theme-art { height: min(48vw, 30svh); }
+  .themes h3 { font-size: 22px; }
+  .culture section { padding-inline: 7vw; }
+  .culture .scroll-indicator { right: 0; width: 6vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

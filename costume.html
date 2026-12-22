@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>婆庇平安｜服裝與道具</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/parade.css">
+<link rel="stylesheet" href="css/costume.css">
+<script defer src="js/common.js"></script>
+<script defer src="js/costume.js"></script>
+</head>
+<body class="costume">
+<header class="site-header"></header>
+<main>
+  <h1 class="parade-title" id="costume-title">服裝與道具</h1>
+  <section class="explorer" aria-labelledby="costume-title">
+    <!-- 標記座標由 js/costume.js 依人物圖比例設定 -->
+    <div class="model" role="group" aria-label="選取服裝或道具">
+      <img src="img/costume/bajie-costume-v2.png" alt="手持傘與摺扇、身穿霞帔的婆姐">
+    </div>
+    <aside class="item-info" aria-label="道具詳情">
+      <div class="item-switch">
+        <button type="button" class="previous" aria-label="上一項">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5 10 16 21 27"/></svg>
+        </button>
+        <div class="preview">
+          <div class="item-image"><img alt=""></div>
+        </div>
+        <button type="button" class="following" aria-label="下一項">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 5 22 16 11 27"/></svg>
+        </button>
+      </div>
+      <div class="item-copy" aria-live="polite" aria-atomic="true">
+        <h2 id="item-name"></h2>
+        <p id="item-description"></p>
+      </div>
+    </aside>
+  </section>
+</main>
+</body>
+</html>

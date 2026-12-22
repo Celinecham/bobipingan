@@ -1,0 +1,243 @@
+/* 全站共用思源宋體 TC，使用隨專案提供的可變字體 */
+@font-face {
+  font-family: "Noto Serif TC";
+  src: url("../assest/fonts/NotoSerifTC-VF.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #073d3c;
+  --red: #b42a26;
+  --paper: #fff0e5;
+  --gap: 4vw;
+
+  /* 全站頁首 */
+  --header-color: #1A1A1A;
+  --header-active: #DC5833;
+  --paper-opacity: .20; /* 實體畫紙疊加強度，建議 .15 至 .25 */
+  --header-height: 6vw;
+  --header-inset: var(--gap);
+  --header-gap: 3.2vw;
+  --header-logo-size: 2.03vw;
+  --header-nav-size: 1.55vw;
+
+  /* 字體與字重統一在此調整 */
+  --font-base: "Noto Serif TC", serif;
+  --weight-logo: 700;
+  --weight-title: 700;
+  --weight-section: 600;
+  --weight-header: 500;
+  --weight-body: 400;
+  --weight-ui: 500;
+  --size-title: 5.6vw;
+  --size-section: 2.6vw;
+  --size-body: 1.55vw;
+  --tracking-title: .035em;
+  --tracking-body: .09em;
+  --tracking-ui: .09em;
+  --leading-title: 1.14;
+  --leading-section: 1.55;
+  --leading-body: 1.9;
+  --leading-ui: 1.55;
+  --tracking-cover: -.08em;
+  --leading-cover: 1;
+}
+*{box-sizing:border-box}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-base);
+  font-size: var(--size-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  font-synthesis: none;
+}
+button,input,select,textarea { font: inherit; }
+footer,a,button,.back {
+  font-weight: var(--weight-ui);
+  line-height: var(--leading-ui);
+  letter-spacing: var(--tracking-ui);
+}
+h1,h2,h3 {
+  font-weight: var(--weight-section);
+  line-height: var(--leading-section);
+  letter-spacing: var(--tracking-title);
+}
+h1 {
+  font-size: var(--size-title);
+  font-weight: var(--weight-title);
+  line-height: var(--leading-title);
+}
+h2 { font-size: var(--size-section); }
+/* 部分主標題使用 h2，沿用原有字級與位置 */
+.intro article > h2:first-child, #members-title, #origins-title {
+  font-weight: var(--weight-title);
+}
+.about-tags { font-weight: var(--weight-section); }
+.home .vertical {
+  font-size: 10.85vw;
+  letter-spacing: var(--tracking-cover);
+  line-height: var(--leading-cover);
+}
+.down { font-size: 2.5vw; }
+.gallery .row a { font-size: 1.48vw; }
+/* 全站共用首頁漸層，紙紋獨立覆蓋 */
+body:not(.home) main {
+  background:
+    radial-gradient(ellipse at 30% 94%, #fff2de99, transparent 66%),
+    linear-gradient(180deg, #cde8d4, #f5ecd3 56%, #fff1de);
+}
+/* 每頁只鋪一張紙，首頁兩屏共用同一層 */
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("../img/index/bkg_texture.png") center / cover no-repeat;
+  opacity: var(--paper-opacity);
+}
+
+footer,.row,section{display:flex;align-items:center;justify-content:space-between}
+.site-header, .site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 6;
+  height: var(--header-height);
+  padding-inline: var(--header-inset);
+  white-space: nowrap;
+}
+.site-header nav {
+  gap: var(--header-gap);
+  font-size: var(--header-nav-size);
+}
+.site-header #brand {
+  font-size: var(--header-logo-size);
+  font-weight: var(--weight-logo);
+  letter-spacing: var(--tracking-title);
+}
+.site-header, .site-header nav :is(a, button) { font-weight: var(--weight-header); }
+.site-header a {
+  color: var(--header-color);
+  border: 0;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.site-header #brand { color: var(--header-color); }
+.site-header nav a:is(:hover, :active, [aria-current]) {
+  color: var(--header-active);
+}
+a{color:inherit;text-decoration:none;transition:color .2s}
+a:hover,[aria-current=page],[aria-current=true],span{color:var(--red)}
+[aria-current=page],.next,[aria-current=true]{border-bottom:.15em solid #ee7766}
+main{position:relative;isolation:isolate;overflow:hidden;outline:none;padding:8vw var(--gap) 4vw;min-height:max(100vh,56.25vw)}
+h1,h2,h3,p{margin:0 0 1.25vw}
+h3,.next{font-size:1.95vw}
+.next,.choice{display:block;width:fit-content;margin-top:1.6vw}
+section{min-height:43vw}
+article{width:47%;z-index:1}
+aside{width:51%;text-align:center}
+.doll{height:42vw;max-width:100%;display:block;margin:auto}
+.row{line-height:var(--leading-ui);text-align:center;justify-content:space-around}
+.row .doll{transition:transform .25s;height:auto;width:100%}
+.row a,.row div{background:linear-gradient(#ed9a814f,transparent 86%);border-radius:20vw 20vw 0 0;padding-top:1vw}
+.row > :nth-child(even){background:linear-gradient(#8cbeaa66,transparent 86%)}
+.gallery main,.roles main,.origins main{padding-bottom:1vw}
+.gallery h1,.origins h1,.roles h1{font-size:4.6vw;margin-bottom:0}
+footer{justify-content:center;gap:3vw;margin-top:1.6vw}
+footer a{border:1px solid;border-radius:3em;padding:0 1vw}
+.back{position:absolute;bottom:1.5vw;left:var(--gap)}
+.choice{margin:.55vw 0;font-size:1.85vw}
+/* 窄螢幕先保留橫向展板比例 */
+@media(max-aspect-ratio:4/3){
+ main{min-height:62vw}
+ body,.row a{font-size:2vw}
+ :root{--header-gap:2vw;--header-nav-size:2vw}
+}
+
+.doll{object-fit:contain}
+.portrait{position:absolute;bottom:0;width:70vw;z-index:-1}
+
+/* 保留寬幅點擊區，只有中央細線可見 */
+.scroll-indicator {
+  position: fixed;
+  right: 1.25vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: clamp(96px, 18svh, 210px);
+  transition: opacity .35s, visibility .35s;
+}
+.scroll-indicator::before, .scroll-indicator::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 100%;
+  background: #bdbdbd;
+}
+.scroll-indicator::after {
+  width: 2px;
+  height: 24%;
+  background: #111;
+  top: calc(var(--scroll-progress, 0) * 76%);
+}
+.scroll-indicator.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 藝陣下拉：外層的透明內距保持滑鼠路徑連續 */
+.parade-nav { position: relative; }
+.parade-nav button {
+  color: var(--header-color);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+.parade-nav button:is(:hover,:active,[aria-current],[aria-expanded="true"]) {
+  color: var(--header-active);
+}
+#parade-links {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  padding-top: .45em;
+  font-size: max(14px, .88em);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .18s ease, visibility 0s .18s;
+}
+#parade-links:not([inert]) { opacity: 1; visibility: visible; transition-delay: 0s; }
+#parade-links::before {
+  content: "";
+  position: absolute;
+  inset: .45em 0 0;
+  z-index: -1;
+  border: 1px solid #59482e40;
+  border-radius: 3px;
+  background: linear-gradient(#fff1dedb,#fff1dedb),url("../img/index/bkg_texture.png") center/cover;
+}
+#parade-links a {
+  display: block;
+  padding: .55em 1.3em;
+  transition: color .18s ease;
+}
+@media (max-width: 600px) {
+  #parade-links { left: auto; right: -2em; transform: none; }
+}

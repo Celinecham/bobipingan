@@ -1,0 +1,23 @@
+/* 僅詳情頁左上角改用返回連結 */
+.person .site-header #brand { color: #000; }
+.person .site-header #brand:is(:hover, :active) { color: var(--header-active); }
+
+.person main {
+  color: #000;
+  min-height: 100svh;
+  padding: var(--header-height) var(--gap) 0;
+}
+.person section {
+  min-height: calc(100svh - var(--header-height));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.person article, .person aside { width: 100%; min-width: 0; }
+.person article { display: grid; gap: 1.25vw; }
+.person article > * { margin: 0; }.person aside { display: grid; place-items: center; }
+.character-figure {
+  display: block;
+  width: 100%;
+  height: 79svh;
+  object-fit: contain;
+}
